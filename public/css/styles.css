@@ -30,7 +30,9 @@ p {
     color: blue;
 }
 
-
-
-
-
+.cart-item {
+    margin-bottom: 2rem;
+}
+.cart-item:last-child {
+    margin-bottom: 0;
+}

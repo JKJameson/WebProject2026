@@ -26,7 +26,7 @@ function cartItemHTML(product, qty) {
       <input type="number" id="qty-${product.id}" min="1" max="99"
              value="${qty}" data-qty="${product.id}">
       <p class="line-total">${euro(product.price * qty)}</p>
-      <button type="button" data-remove="${product.id}">
+      <button type="button" data-remove="${product.id}" class="btn btn-danger btn-sm">
         Remove <span class="visually-hidden">${product.name}</span>
       </button>
     </li>`;
@@ -37,7 +37,7 @@ function cartSummaryHTML(total) {
   return `
     <div class="cart-summary">
       <p>Total: <strong>${euro(total)}</strong></p>
-      <a href="/checkout" class="checkout-link">Go to checkout</a>
+      <a href="/checkout" class="checkout-link btn btn-success btn-sm">Go to checkout</a>
     </div>`;
 }
 
