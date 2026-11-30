@@ -36,3 +36,32 @@ p {
 .cart-item:last-child {
     margin-bottom: 0;
 }
+
+article {
+    text-align: center;
+    margin: 2rem;;
+    border: 1px solid #ccc;
+    border-radius: 1.5rem;
+}
+article img {
+    max-width: 100%;
+
+    /* 
+     * Fade out the bottom of the image
+     * This gives the product images a really nice fade effect instead of a hard edge
+    */
+    -webkit-mask-image: linear-gradient(
+        to bottom,
+        black 80%,
+        transparent 100%
+    ),
+    linear-gradient(
+        to right,
+        transparent 0%,
+        black 30%,
+        black 70%,
+        transparent 100%
+    );
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+}
