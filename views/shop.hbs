@@ -2,10 +2,10 @@
 <main>
   <h1>Shop</h1>
 
-  <articles class="row">
+  <section class="row">
   {{#each products}}
     <article class="col-xl-3 col-lg-4 col-md-6 col-sm-12">
-      <img src="{{image}}" alt="{{alt}}" width="300">
+      <img src="{{image}}" alt="{{alt}}" width="650"{{#if (gt @index 2)}} loading="lazy"{{/if}}>
       <h2>{{name}}</h2>
       <p>Product ID: {{id}}</p>
       <p>Category: {{category}}</p>
@@ -14,5 +14,5 @@
       <button type="button" data-add-to-cart="{{id}}" class="btn btn-primary btn-sm">Add to cart</button>
     </article>
   {{/each}}
-  </articles>
+  </section>
 </main>
