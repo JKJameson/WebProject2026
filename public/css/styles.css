@@ -89,3 +89,30 @@ article.product p {
   --bs-btn-hover-border-color: #C8B6A1;
   --bs-btn-hover-color: var(--brand-espresso);
 }
+
+.brew-navbar.bg-light {
+  background-color: var(--brand-cream, #F7F3EE) !important;
+  border-color: #E6DDD0 !important;
+}
+
+.brew-navbar .nav-link {
+  color: #3E2723;
+  font-weight: 500;
+}
+
+.brew-navbar .nav-link:hover,
+.brew-navbar .nav-link.active {
+  color: #8D5B4C;
+  text-decoration: underline;
+}
+
+.brew-navbar .btn-brew-search {
+  color: #3E2723;
+  border-color: #3E2723;
+}
+
+.brew-navbar .btn-brew-search:hover {
+  background-color: #3E2723;
+  border-color: #3E2723;
+  color: #F7F3EE;
+}
