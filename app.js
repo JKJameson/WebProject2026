@@ -47,7 +47,7 @@ app.get('/', (req, res) => {
   // set active for navigation
   state={home:true}
   // set specifics for <head>
-  head={title: "Home - Week 1"}
+  head={title: "The Brewable Bean - Home"}
   // pass object to to render in "index"
   res.render('index', {state, head});
   // send this to terminal where node app is running
@@ -58,7 +58,7 @@ app.get('/', (req, res) => {
 // contact route
 app.get('/contact', (req, res) => {
     state={contact : true}
-    head={title:"Contact - Week 1"}
+    head={title:"The Brewable Bean - Contact"}
     res.render('contact', { state, head});
     console.log('contact')
   });
@@ -67,7 +67,7 @@ app.get('/contact', (req, res) => {
 // shop route - lists every product
 app.get('/shop', (req, res) => {
   const state = { shop: true };
-  const head = { title: 'Shop' };
+  const head = { title: 'The Brewable Bean - Shop' };
   // pass the whole products array to the "shop" view
   // the view loops over it with {{#each products}}
   res.render('shop', { state, head, products });
@@ -87,7 +87,7 @@ app.get('/product/:id', (req, res) => {
 
  // const state = { shop: true };
  const state = {}
-  const head = { title: product.name };
+  const head = { title: product.name + ' - The Brewable Bean' };
   res.render('product', { state, head, product });
 });
 
@@ -95,14 +95,14 @@ app.get('/product/:id', (req, res) => {
 // public/js/cart.js fills it in from localStorage in the browser
 app.get('/cart', (req, res) => {
   const state = { cart: true };
-  const head = { title: 'Your cart' };
+  const head = { title: 'Your cart - The Brewable Bean' };
   res.render('cart', { state, head });
 });
 
 // checkout route - a starting point for your checkout form
 app.get('/checkout', (req, res) => {
   const state = { cart: true };
-  const head = { title: 'Checkout' };
+  const head = { title: 'Checkout - The Brewable Bean' };
   res.render('checkout', { state, head });
 });
 
