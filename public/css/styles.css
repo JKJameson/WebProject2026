@@ -50,16 +50,17 @@ p {
     margin-bottom: 0;
 }
 
-article > header {
+.product > header {
     height: 300px;
     border-radius: 1.5rem 1.5rem 0 0; /* align with article border radius */
 }
 
-article.product {
+article > .product {
+    height: 100%;
     text-align: center;
     border: 1px solid #ccc;
     border-radius: 1.5rem;
-    padding:0;
+    margin-bottom: 1rem;
 }
 article.product p {
     margin: 2rem;

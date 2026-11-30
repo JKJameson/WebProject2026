@@ -2,16 +2,18 @@
 <main>
   <h1>Shop</h1>
 
-  <section class="row">
+  <section class="row g-4">
   {{#each products}}
-    <article class="product col-xl-3 col-lg-4 col-md-6 col-sm-12">
-      <header style="background-image: url('{{image}}'); background-size: cover; background-position: center;" alt="{{alt}}" onClick="document.location = 'href="/product/{{id}}"';"></header>
-      <h2><a href="/product/{{id}}">{{name}}</a></h2>
-      <p>Category: {{category}}</p>
+    <article class="col-xl-3 col-lg-4 col-md-6 col-sm-12">
+      <div class="product"> {{!-- This div is used to apply a gutter between the product cards --}}
+        <header style="background-image: url('{{image}}'); background-size: cover; background-position: center;" alt="{{alt}}" onClick="document.location = 'href="/product/{{id}}"';"></header>
+        <h2><a href="/product/{{id}}">{{name}}</a></h2>
+        <p>Category: {{category}}</p>
 
-{{!-- note euro is a helper function that formats the price as a euro currency string --}}
-      <p>Price: {{euro price}}</p>
-      <a href="/product/{{id}}" type="button" class="btn btn-secondary btn-sm">View</a> <button type="button" data-add-to-cart="{{id}}" class="btn btn-primary btn-sm">Add to cart</button>
+  {{!-- note euro is a helper function that formats the price as a euro currency string --}}
+        <p>Price: {{euro price}}</p>
+        <a href="/product/{{id}}" type="button" class="btn btn-secondary btn-sm">View</a> <button type="button" data-add-to-cart="{{id}}" class="btn btn-primary btn-sm">Add to cart</button>
+      </div>
     </article>
   {{/each}}
   </section>
