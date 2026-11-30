@@ -56,12 +56,24 @@ p {
 }
 
 article > .product {
+    position: relative; /* allows the buttons to be positioned at the bottom of the product */
     height: 100%;
     text-align: center;
     border: 1px solid #ccc;
     border-radius: 1.5rem;
-    margin-bottom: 1rem;
+    margin-bottom: 2rem;
 }
 article.product p {
     margin: 2rem;
+}
+
+.product-buttons {
+    position: absolute;
+    bottom: 0.5rem;
+    width: 100%; /* make the container span the full width of the product for centering */
+}
+
+.product-buttons > button, .product-buttons > a {
+    width: 45%;
+    border-radius: 3rem;
 }

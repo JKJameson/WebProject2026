@@ -12,7 +12,9 @@
 
   {{!-- note euro is a helper function that formats the price as a euro currency string --}}
         <p>Price: {{euro price}}</p>
-        <a href="/product/{{id}}" type="button" class="btn btn-secondary btn-sm">View</a> <button type="button" data-add-to-cart="{{id}}" class="btn btn-primary btn-sm">Add to cart</button>
+        <div class="product-buttons">
+          <a href="/product/{{id}}" type="button" class="btn btn-secondary btn-sm">View</a> <button type="button" data-add-to-cart="{{id}}" class="btn btn-primary btn-sm">Add to cart</button>
+        </div>
       </div>
     </article>
   {{/each}}
