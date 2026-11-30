@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="40" height="40" role="img" aria-labelledby="markTitle">
+  <title id="markTitle">The Brewable Bean</title>
+  <circle cx="32" cy="32" r="30" fill="#3E2723" />
+  <circle cx="32" cy="32" r="25.5" fill="none" stroke="#D7CCC8" stroke-width="1.2" stroke-opacity="0.5" />
+  <g transform="translate(32, 32) rotate(-28)">
+    <ellipse cx="0" cy="0" rx="12" ry="17.5" fill="#F7F3EE" />
+    <path d="M 0,-16.5 C -4.5,-6.5 4.5,6.5 0,16.5" fill="none" stroke="#3E2723" stroke-width="2.6" stroke-linecap="round" />
+  </g>
+</svg>

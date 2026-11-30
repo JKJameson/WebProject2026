@@ -1,11 +1,26 @@
-
-<nav>
-     <ul>
-          <li ><a  class='{{#if state.home}}active{{/if}}' href='/'>Home</a></li>     
-          <li><a class='{{#if state.shop}}active{{/if}}' href='/shop'>Shop</a></li>
-          <li><a class='{{#if state.contact}}active{{/if}}' href='/contact'>Contact</a></li>
-          {{!-- cart.js puts the number of items into data-cart-count --}}
-          <li><a class='{{#if state.cart}}active{{/if}}' href='/cart'>Cart (<span data-cart-count>0</span>)</a></li>
-
-     </ul>
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+     <div class="container-fluid">
+          <a class="navbar-brand" href="/">
+               <picture>
+                    <source media="(max-width: 480px)" srcset="/images/brand/logo.svg">
+                    <img src="/images/brand/logo.svg" alt="The Brewable Bean home" width="220" height="44">
+               </picture>
+          </a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+               <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+               <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link{{#if state.home}} active aria-current="page{{/if}}" href="/">Home</a></li>     
+                    <li class="nav-item"><a class="nav-link{{#if state.shop}} active aria-current="page{{/if}}" href="/shop">Shop</a></li>
+                    <li class="nav-item"><a class="nav-link{{#if state.contact}} active aria-current="page{{/if}}" href="/contact">Contact</a></li>
+                    {{!-- cart.js puts the number of items into data-cart-count --}}
+                    <li class="nav-item"><a class="nav-link{{#if state.cart}} active aria-current="page{{/if}}" href="/cart">Cart (<span data-cart-count>0</span>)</a></li>
+               </ul>
+          </div>
+          <form class="d-flex">
+               <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+               <button class="btn btn-outline-success" type="submit">Search</button>
+          </form>
+     </div>
 </nav>

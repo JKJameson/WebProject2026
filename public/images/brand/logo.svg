@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 64" width="220" height="44" role="img" aria-labelledby="logoTitle">
+  <title id="logoTitle">The Brewable Bean</title>
+  
+  
+  <circle cx="32" cy="32" r="28" fill="#3E2723" />
+  <circle cx="32" cy="32" r="24" fill="none" stroke="#D7CCC8" stroke-width="1" stroke-opacity="0.5" />
+  
+  
+  <g transform="translate(32, 32) rotate(-28)">
+    <ellipse cx="0" cy="0" rx="11" ry="16" fill="#F7F3EE" />
+    <path d="M 0,-15 C -4,-6 4,6 0,15" fill="none" stroke="#3E2723" stroke-width="2.4" stroke-linecap="round" />
+  </g>
+
+  
+  <text x="72" y="31" font-family="Georgia, &#39;Times New Roman&#39;, serif" font-size="22" font-weight="bold" fill="#3E2723" letter-spacing="0.4">
+    The Brewable
+  </text>
+  <text x="73" y="51" font-family="system-ui, -apple-system, &#39;Segoe UI&#39;, Roboto, sans-serif" font-size="13" font-weight="700" fill="#8D5B4C" letter-spacing="3.5">
+    BEAN
+  </text>
+</svg>
