@@ -1,26 +1,41 @@
-<nav class="navbar navbar-expand-lg navbar-light bg-light">
-     <div class="container-fluid">
-          <a class="navbar-brand" href="/">
-               <picture>
-                    <source media="(max-width: 480px)" srcset="/images/brand/logo.svg">
-                    <img src="/images/brand/logo.svg" alt="The Brewable Bean home" width="220" height="44">
-               </picture>
+<nav class="navbar navbar-expand-lg navbar-light bg-light border-bottom sticky-top brew-navbar" aria-label="Main navigation">
+  <div class="container-fluid">
+    <a class="navbar-brand d-flex align-items-center" href="/">
+      <picture>
+        <source media="(max-width: 480px)" srcset="/images/brand/logo.svg">
+        <img src="/images/brand/logo.svg" alt="The Brewable Bean home" width="220" height="44">
+      </picture>
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-lg-1">
+        <li class="nav-item">
+          <a class="nav-link{{#if state.beans}} active" aria-current="page{{else}}"{{/if}} href="/shop?category=Coffee%20Beans">Coffee Beans</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link{{#if state.ground}} active" aria-current="page{{else}}"{{/if}} href="/shop?category=Ground%20Coffee">Ground Coffee</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link{{#if state.contact}} active" aria-current="page{{else}}"{{/if}} href="/contact">Contact</a>
+        </li>
+        {{!-- cart.js puts the number of items into data-cart-count --}}
+        <li class="nav-item">
+          <a class="nav-link{{#if state.cart}} active" aria-current="page{{else}}"{{/if}} href="/cart">
+            Cart (<span data-cart-count>0</span>)
           </a>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-               <span class="navbar-toggler-icon"></span>
-          </button>
-          <div class="collapse navbar-collapse" id="navbarSupportedContent">
-               <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                    <li class="nav-item"><a class="nav-link{{#if state.home}} active aria-current="page{{/if}}" href="/">Home</a></li>     
-                    <li class="nav-item"><a class="nav-link{{#if state.shop}} active aria-current="page{{/if}}" href="/shop">Shop</a></li>
-                    <li class="nav-item"><a class="nav-link{{#if state.contact}} active aria-current="page{{/if}}" href="/contact">Contact</a></li>
-                    {{!-- cart.js puts the number of items into data-cart-count --}}
-                    <li class="nav-item"><a class="nav-link{{#if state.cart}} active aria-current="page{{/if}}" href="/cart">Cart (<span data-cart-count>0</span>)</a></li>
-               </ul>
+        </li>
+      </ul>
+
+      <form class="d-flex mt-2 mt-lg-0" action="/shop" method="GET" role="search">
+          <div class="input-group">
+               <input class="form-control" type="search" name="q" value="{{searchQuery}}" placeholder="Search beans or roasts..." aria-label="Search coffee products">
+               <button class="btn btn-brew-search" type="submit">Search</button>
           </div>
-          <form class="d-flex">
-               <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
-               <button class="btn btn-outline-success" type="submit">Search</button>
           </form>
-     </div>
+    </div>
+  </div>
 </nav>

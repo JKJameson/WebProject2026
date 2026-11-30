@@ -12,35 +12,30 @@
     box-sizing: border-box;
 }
 
+/*
+    Brand
+*/
+:root {
+  --brand-espresso: #3E2723;
+  --brand-espresso-rgb: 62, 39, 35;
+  --brand-caramel: #8D5B4C;
+  --brand-cream: #F7F3EE;
+  --brand-beige: #EDE4D8;
+
+  /* Global Bootstrap 5 overrides */
+  --bs-body-bg: var(--brand-cream);
+  --bs-body-color: #2B1B17;
+  --bs-primary: var(--brand-espresso);
+  --bs-primary-rgb: var(--brand-espresso-rgb);
+  --bs-link-color-rgb: var(--brand-espresso-rgb);
+  --bs-border-radius: 0.75rem;
+}
+
 html,
 body {
     width: 90%;
     margin: 0 auto;
     padding: 0px;
-}
-
-nav ul {
-    list-style: none;
-    padding-left: 0;
-}
-
-nav li {
-    display: inline;
-}
-
-.active {
-    color: white;
-    background-color: green;
-    padding: 0.5em;
-}
-
-nav ul li a:hover {
-    color: white;
-    background-color: rgb(100, 0, 27);
-}
-
-p {
-    color: blue;
 }
 
 .cart-item {
@@ -67,13 +62,30 @@ article.product p {
     margin: 2rem;
 }
 
-.product-buttons {
-    position: absolute;
-    bottom: 0.5rem;
-    width: 100%; /* make the container span the full width of the product for centering */
+
+/* Bootstrap Button Overrides */
+.btn-primary {
+  --bs-btn-bg: var(--brand-espresso);
+  --bs-btn-border-color: var(--brand-espresso);
+  --bs-btn-hover-bg: #2B1B17;
+  --bs-btn-hover-border-color: #2B1B17;
+  --bs-btn-active-bg: #1F1310;
+  --bs-btn-active-border-color: #1F1310;
 }
 
-.product-buttons > button, .product-buttons > a {
-    width: 45%;
-    border-radius: 3rem;
+.btn-outline-primary {
+  --bs-btn-color: var(--brand-espresso);
+  --bs-btn-border-color: var(--brand-espresso);
+  --bs-btn-hover-bg: var(--brand-espresso);
+  --bs-btn-hover-border-color: var(--brand-espresso);
+  --bs-btn-hover-color: #FFFFFF;
+}
+
+.btn-secondary {
+  --bs-btn-bg: var(--brand-beige);
+  --bs-btn-border-color: #D7C9B8;
+  --bs-btn-color: var(--brand-espresso);
+  --bs-btn-hover-bg: #DFD2C1;
+  --bs-btn-hover-border-color: #C8B6A1;
+  --bs-btn-hover-color: var(--brand-espresso);
 }
