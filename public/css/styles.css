@@ -1,3 +1,17 @@
+/*
+    Remove all default padding
+*/
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
 html,
 body {
     width: 90%;
@@ -36,32 +50,17 @@ p {
     margin-bottom: 0;
 }
 
-article {
+article > header {
+    height: 300px;
+    border-radius: 1.5rem 1.5rem 0 0; /* align with article border radius */
+}
+
+article.product {
     text-align: center;
-    margin: 2rem;;
     border: 1px solid #ccc;
     border-radius: 1.5rem;
-    padding: 0 1rem 1rem 1rem;
+    padding:0;
 }
-article img {
-    max-width: 100%;
-
-    /* 
-     * Fade out the bottom of the image
-     * This gives the product images a really nice fade effect instead of a hard edge
-    */
-    -webkit-mask-image: linear-gradient(
-        to bottom,
-        black 80%,
-        transparent 100%
-    ),
-    linear-gradient(
-        to right,
-        transparent 0%,
-        black 30%,
-        black 70%,
-        transparent 100%
-    );
-    -webkit-mask-composite: source-in;
-    mask-composite: intersect;
+article.product p {
+    margin: 2rem;
 }

@@ -23,8 +23,7 @@ app.engine(
     // helpers are small functions you can call from a template
     // e.g. {{euro price}} turns 12.5 into €12.50
     helpers: {
-      euro: (amount) => '€' + Number(amount).toFixed(2),
-      gt: (a, b) => a > b,
+      euro: (amount) => '€' + Number(amount).toFixed(2)
     },
   })
 );
