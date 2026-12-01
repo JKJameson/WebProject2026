@@ -1,3 +1,5 @@
+const compression = require('compression');
+
 // load express
 const express = require('express');
 // load handlebars
@@ -36,10 +38,14 @@ app.set('view engine', 'hbs');
 // where to find all of the view
 app.set('views',  'views');
 
+app.use(compression());
 
 // where to find static files - css, images, js
 
-app.use(express.static('public'));
+app.use(express.static('public', {
+  maxAge: '1y',
+  immutable: true
+}));
 
 // home page or home route
 app.get('/', (req, res) => {
