@@ -48,6 +48,11 @@ body {
     border-radius: 1.5rem 1.5rem 0 0; /* align with article border radius */
 }
 
+article {
+  margin-top: 1rem;
+  min-height: calc(100vh - 130px); /* less footer height (estimated - just to have the footer visible enough) */
+}
+
 article > .product {
     position: relative; /* allows the buttons to be positioned at the bottom of the product */
     height: 100%;
@@ -137,7 +142,10 @@ footer {
   color: var(--brand-cream);
   text-align:center;
   width:100%;
+  
 }
+
 footer > p {
   margin:0;
 }
+
