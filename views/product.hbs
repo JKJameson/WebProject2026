@@ -2,7 +2,19 @@
   <article class="product-detail">
     <div class="row">
       <div class="col-md-6">
-        <img src="/images/products/hires/{{product.image}}" alt="{{product.alt}}" class="img-fluid">
+        <img
+          src="/images/products/800w/{{product.image}}"
+          srcset="
+            /images/products/400w/{{product.image}} 400w,
+            /images/products/800w/{{product.image}} 800w,
+            /images/products/1200w/{{product.image}} 1200w
+          "
+          sizes="(max-width: 767.98px) 100vw, 50vw"
+          alt="{{product.alt}}"
+          width="800"
+          height="800"
+          class="img-fluid"
+        >
       </div>
       <div class="col-md-6">
         <h1>{{product.name}}</h1>
