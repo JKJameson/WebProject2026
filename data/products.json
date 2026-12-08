@@ -5,7 +5,7 @@
     "category": "Coffee Beans",
     "description": "Our signature medium roast with smooth notes of milk chocolate, toasted hazelnut, and caramel. 250g whole beans.",
     "price": 11.50,
-    "image": "/images/products/morning-ritual-beans.webp",
+    "image": "morning-ritual-beans.webp",
     "alt": "250g bag of The Morning Ritual Blend whole coffee beans"
   },
   {
@@ -14,7 +14,7 @@
     "category": "Coffee Beans",
     "description": "Light-medium roast bursting with bright bergamot, jasmine floral aroma, and sweet stone fruit. 250g whole beans.",
     "price": 14.95,
-    "image": "/images/products/ethiopia-yirgacheffe-beans.webp",
+    "image": "ethiopia-yirgacheffe-beans.webp",
     "alt": "250g bag of Ethiopia Yirgacheffe single origin whole coffee beans"
   },
   {
@@ -23,7 +23,7 @@
     "category": "Coffee Beans",
     "description": "Rich dark roast crafted for home espresso machines and moka pots, delivering notes of dark cocoa and molasses. 250g whole beans.",
     "price": 12.95,
-    "image": "/images/products/velvet-crema-beans.webp",
+    "image": "velvet-crema-beans.webp",
     "alt": "250g bag of Velvet Crema dark roast espresso beans"
   },
   {
@@ -32,7 +32,7 @@
     "category": "Coffee Beans",
     "description": "Balanced, full-bodied medium roast featuring crisp red apple acidity and a sweet brown sugar finish. 250g whole beans.",
     "price": 13.50,
-    "image": "/images/products/colombia-huila-beans.webp",
+    "image": "colombia-huila-beans.webp",
     "alt": "250g bag of Colombia Huila Supremo whole coffee beans"
   },
   {
@@ -41,7 +41,7 @@
     "category": "Ground Coffee",
     "description": "Our signature chocolate and caramel blend, freshly medium-coarse ground for French press and pour-over brewers. 250g ground.",
     "price": 11.50,
-    "image": "/images/products/morning-ritual-ground.webp",
+    "image": "morning-ritual-ground.webp",
     "alt": "250g bag of Morning Ritual medium-coarse ground coffee"
   },
   {
@@ -50,7 +50,7 @@
     "category": "Ground Coffee",
     "description": "Bold dark roast finely ground for stovetop moka pots and espresso baskets. Rich crema with low acidity. 250g ground.",
     "price": 12.95,
-    "image": "/images/products/velvet-crema-ground.webp",
+    "image": "velvet-crema-ground.webp",
     "alt": "250g bag of Velvet Crema finely ground espresso coffee"
   },
   {
@@ -59,7 +59,7 @@
     "category": "Ground Coffee",
     "description": "100% chemical-free decaffeinated medium roast with sweet honey and roasted almond notes. Omni-grind for all brewers. 250g ground.",
     "price": 12.00,
-    "image": "/images/products/decaf-colombia-ground.webp",
+    "image": "decaf-colombia-ground.webp",
     "alt": "250g bag of Swiss Water Decaf Colombia ground coffee"
   },
   {
@@ -68,7 +68,7 @@
     "category": "Ground Coffee",
     "description": "Low-acidity, nutty medium-dark roast with creamy praline and dark chocolate undertones. Ready for drip or cafetière. 250g ground.",
     "price": 10.95,
-    "image": "/images/products/brazil-cerrado-ground.webp",
+    "image": "brazil-cerrado-ground.webp",
     "alt": "250g bag of Brazil Cerrado Sweet Roast ground coffee"
   }
 ]
