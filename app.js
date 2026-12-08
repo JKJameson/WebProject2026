@@ -74,6 +74,16 @@ app.get('/contact', (req, res) => {
   });
 
 
+
+// checkout route
+app.get('/checkout', (req, res) => {
+    state={checkout : true}
+    head={title:"The Brewable Bean - Checkout"}
+    res.render('checkout', { state, head});
+    console.log('checkout')
+  });
+
+
 // shop route - lists every product
 app.get('/shop', (req, res) => {
   const state = { shop: true };
