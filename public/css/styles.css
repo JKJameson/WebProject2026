@@ -68,6 +68,10 @@ article p {
     margin: 0.5rem;
 }
 
+.product-detail img {
+  border-radius: 1rem;
+}
+
 
 
 /* Bootstrap Button Overrides */

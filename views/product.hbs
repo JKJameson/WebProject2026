@@ -1,5 +1,5 @@
 <main>
-  <article>
+  <article class="product-detail">
     <div class="row">
       <div class="col-md-6">
         <img src="{{product.image}}" alt="{{product.alt}}" class="img-fluid">
@@ -9,7 +9,7 @@
         <p>Category: {{product.category}}</p>
         <p>{{product.description}}</p>
         <p>Price: {{euro product.price}}</p>
-        <button type="button" data-add-to-cart="{{product.id}}">Add to cart</button>
+        <button type="button" data-add-to-cart="{{product.id}}" class="btn btn-primary">Add to cart</button>
         <p data-cart-message aria-live="polite"></p>
       </div>
     </div>
