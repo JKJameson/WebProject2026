@@ -1,6 +1,20 @@
 <article class="col-xl-3 col-lg-3 col-md-4 col-sm-6 col-xs-12">
   <div class="product"> {{!-- This div is used to apply a gutter between the product cards --}}
-    <header style="background-image: url('/images/products/300px/{{image}}'); background-size: cover; background-position: center;" role="img" aria-label="{{alt}}" onclick="document.location = '/product/{{id}}';"></header>
+    <a href="/product/{{id}}" class="product-image-link">
+      <img
+        src="/images/products/400w/{{image}}"
+        srcset="
+          /images/products/300px/{{image}} 300w,
+          /images/products/400w/{{image}} 400w,
+          /images/products/800w/{{image}} 800w
+        "
+        sizes="(max-width: 575.98px) 100vw, (max-width: 767.98px) 50vw, (max-width: 991.98px) 33.33vw, 25vw"
+        alt="{{alt}}"
+        width="400"
+        height="400"
+        class="img-fluid"
+      >
+    </a>
     <h2><a href="/product/{{id}}">{{name}}</a></h2>
     <p>Category: {{category}}</p>
 
