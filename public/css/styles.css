@@ -1,12 +1,7 @@
 /*
     Remove all default padding
 */
-* {
-    padding: 0;
-    margin: 0;
-    box-sizing: border-box;
-}
-
+*,
 *::before,
 *::after {
     box-sizing: border-box;
@@ -16,6 +11,7 @@
     Brand
 */
 :root {
+  --brand-background: #fff;
   --brand-espresso: #3E2723;
   --brand-espresso-rgb: 62, 39, 35;
   --brand-caramel: #8D5B4C;
@@ -58,9 +54,13 @@ article > .product {
     border-radius: 1.5rem;
     margin-bottom: 2rem;
 }
-article.product p {
-    margin: 2rem;
+article h2 > a {
+    font-size: 1.2rem;
 }
+article p {
+    margin: 0.5rem;
+}
+
 
 
 /* Bootstrap Button Overrides */
@@ -115,4 +115,13 @@ article.product p {
   background-color: #3E2723;
   border-color: #3E2723;
   color: #F7F3EE;
+}
+
+.brew-feature {
+  border: 1px solid var(--brand-caramel);
+  border-radius: 1rem;
+  background-color: var(--brand-espresso);
+  color: var(--brand-cream);
+  padding: 1rem;
+  margin-bottom: 1rem;
 }
