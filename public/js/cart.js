@@ -16,19 +16,28 @@ const CART_KEY = 'cart';
 // HTML for one row in the cart. "product" comes from products.json.
 function cartItemHTML(product, qty) {
   return `
-    <li class="cart-item">
-      <img src="/images/products/80w/${product.image}" alt="" width="80" height="80">
-      <div class="cart-item-details">
-        <a href="/product/${product.id}">${product.name}</a>
-        <p class="price">${euro(product.price)} each</p>
+    <li class="cart-item row">
+      <div class="col-sm-2">
+        <img src="/images/products/80w/${product.image}" alt="" width="80" height="80">
       </div>
-      <label for="qty-${product.id}">Quantity</label>
-      <input type="number" id="qty-${product.id}" min="1" max="99"
-             value="${qty}" data-qty="${product.id}">
-      <p class="line-total">${euro(product.price * qty)}</p>
-      <button type="button" data-remove="${product.id}" class="btn btn-danger btn-sm">
-        Remove <span class="visually-hidden">${product.name}</span>
-      </button>
+      <div class="col-sm-4">
+        <div class="cart-item-details">
+          <a href="/product/${product.id}">${product.name}</a>
+          <p class="price">${euro(product.price)} each</p>
+        </div>
+      </div>
+      <div class="col-sm-2">
+        <label for="qty-${product.id}">Quantity</label>
+        <input type="number" id="qty-${product.id}" min="1" max="99" value="${qty}" data-qty="${product.id}">
+      </div>
+      <div class="col-sm-2">
+        <p class="line-total">${euro(product.price * qty)}</p>
+      </div>
+      <div class="col-sm-2">
+        <button type="button" data-remove="${product.id}" class="btn btn-danger btn-sm">
+          Remove <span class="visually-hidden">${product.name}</span>
+        </button>
+      </div>
     </li>`;
 }
 
@@ -36,8 +45,12 @@ function cartItemHTML(product, qty) {
 function cartSummaryHTML(total) {
   return `
     <div class="cart-summary">
-      <p>Total: <strong>${euro(total)}</strong></p>
-      <a href="/checkout" class="checkout-link btn btn-success btn-sm">Go to checkout</a>
+      <div class="row">
+        <div class="col-sm-4 offset-sm-8">
+          <p>Total: <strong>${euro(total)}</strong></p>
+          <a href="/checkout" class="checkout-link btn btn-success btn-sm pull-right">Go to checkout</a>
+        </div>
+      </div>
     </div>`;
 }
 
