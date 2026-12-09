@@ -78,6 +78,12 @@ app.get('/contact', (req, res) => {
     console.log('contact')
   });
 
+app.get('/about', (req, res) => {
+  const state = { about: true };
+  const head = { title: 'The Brewable Bean - About' };
+  res.render('about', { state, head });
+});
+
 app.post('/contact', (req, res) => {
   const state = { contact: true };
   const head = { title: 'The Brewable Bean - Contact' };
