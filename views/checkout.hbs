@@ -1,23 +1,35 @@
 <main>
     <h1>Checkout</h1>
     <p>Enter your details to complete your purchase.</p>
-    <form method="POST">
+    {{#if errors}}
+    <div class="alert alert-danger" role="alert">
+        {{#each errors}}
+        <div>{{this}}</div>
+        {{/each}}
+    </div>
+    {{/if}}
+
+    {{#if postDataJson}}
+    <h2>Submitted POST Data</h2>
+    <pre>{{postDataJson}}</pre>
+    {{else}}
+    <form method="POST" action="/checkout">
         <h2>Delivery Details</h2>
         <div class="form-floating mb-3">
-            <input type="text" class="form-control" id="name" placeholder="Full Name">
+            <input type="text" class="form-control" id="name" name="name" placeholder="Full Name" required minlength="2" maxlength="80" pattern="^[A-Za-z][A-Za-z '\-]{1,79}$" title="Enter 2-80 characters. Letters, spaces, apostrophes, and hyphens only." autocomplete="name">
             <label for="name">Full Name</label>
         </div>
         <div class="form-floating mb-3">
-            <input type="text" class="form-control" id="addressLine1" placeholder="Address">
+            <input type="text" class="form-control" id="addressLine1" name="addressLine1" placeholder="Address" required autocomplete="address-line1">
             <label for="addressLine1">Address Line 1</label>
         </div>
         <div class="form-floating mb-3">
-            <input type="text" class="form-control" id="addressLine2" placeholder="Address">
+            <input type="text" class="form-control" id="addressLine2" name="addressLine2" placeholder="Address">
             <label for="addressLine2">Address Line 2</label>
         </div>
         <div class="form-floating mb-3">
-            <select class="form-select" id="county" aria-label="County">
-                <option selected>Select a county</option>
+            <select class="form-select" id="county" name="county" aria-label="County" required>
+                <option value="" selected disabled>Select a county</option>
                 <option value="Antrim">Antrim</option>
                 <option value="Armagh">Armagh</option>
                 <option value="Carlow">Carlow</option>
@@ -54,8 +66,8 @@
             <label for="county">County</label>
         </div>
         <div class="form-floating mb-3">
-            <select class="form-select" id="country" aria-label="Country" disabled>
-                <option value="1">Ireland</option>
+            <select class="form-select" id="country" name="country" aria-label="Country">
+                <option value="Ireland">Ireland</option>
             </select>
             <label for="country">Country</label>
         </div>
@@ -63,18 +75,19 @@
         <hr>
         <h2>Account Details</h2>
         <div class="form-floating mb-3">
-            <input type="email" class="form-control" id="email" placeholder="name@example.com">
+            <input type="email" class="form-control" id="email" name="email" placeholder="name@example.com" required autocomplete="email">
             <label for="email">Email address</label>
         </div>
         <div class="form-floating mb-3">
-            <input type="password" class="form-control" id="password" placeholder="Password">
+            <input type="password" class="form-control" id="password" name="password" placeholder="Password" required minlength="8" autocomplete="new-password">
             <label for="password">Password</label>
         </div>
         <div class="form-floating mb-3">
-            <input type="password" class="form-control" id="password2" placeholder="Password (confirm)">
+            <input type="password" class="form-control" id="password2" name="password2" placeholder="Password (confirm)" required minlength="8" autocomplete="new-password">
             <label for="password2">Confirm Password</label>
         </div>
 
         <button type="submit" class="btn btn-primary mb-4">Continue to Pay &raquo;</button>
     </form>
+    {{/if}}
 </main>
