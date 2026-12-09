@@ -19,6 +19,12 @@
         <li class="nav-item">
           <a class="nav-link{{#if state.contact}} active" aria-current="page{{else}}"{{/if}} href="/contact">Contact</a>
         </li>
+        <li class="nav-item">
+          <a class="nav-link{{#if state.register}} active" aria-current="page{{else}}"{{/if}} href="/register">Register</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link{{#if state.login}} active" aria-current="page{{else}}"{{/if}} href="/login">Login</a>
+        </li>
         {{!-- cart.js puts the number of items into data-cart-count --}}
         <li class="nav-item">
           <a class="nav-link{{#if state.cart}} active" aria-current="page{{else}}"{{/if}} href="/cart">

@@ -127,6 +127,102 @@ app.post('/contact', (req, res) => {
   });
 });
 
+// register routes - show form and submitted data only (no account creation)
+app.get('/register', (req, res) => {
+  const state = { register: true };
+  const head = { title: 'The Brewable Bean - Register' };
+  res.render('register', { state, head, showForm: true, postDataJson: null });
+});
+
+app.post('/register', (req, res) => {
+  const state = { register: true };
+  const head = { title: 'The Brewable Bean - Register' };
+  const postData = req.body || {};
+  const errors = [];
+
+  const name = (postData.name || '').trim();
+  const email = (postData.email || '').trim();
+  const password = postData.password || '';
+  const password2 = postData.password2 || '';
+
+  if (!name || !email || !password || !password2) {
+    errors.push('Please complete all required fields.');
+  }
+
+  const namePattern = /^[A-Za-z][A-Za-z '\-]{1,79}$/;
+  if (!name) {
+    errors.push('Name is required.');
+  } else if (!namePattern.test(name)) {
+    errors.push('Please enter a valid full name.');
+  }
+
+  if (password !== password2) {
+    errors.push('Passwords do not match.');
+  }
+
+  postData.name = name;
+  postData.email = email;
+
+  if (errors.length > 0) {
+    return res.status(400).render('register', {
+      state,
+      head,
+      showForm: true,
+      errors,
+      postData
+    });
+  }
+
+  res.render('register', {
+    state,
+    head,
+    showForm: false,
+    postData,
+    postDataJson: JSON.stringify(postData, null, 2)
+  });
+});
+
+// login routes - show form and submitted data only (no auth implementation)
+app.get('/login', (req, res) => {
+  const state = { login: true };
+  const head = { title: 'The Brewable Bean - Login' };
+  res.render('login', { state, head, showForm: true, postDataJson: null });
+});
+
+app.post('/login', (req, res) => {
+  const state = { login: true };
+  const head = { title: 'The Brewable Bean - Login' };
+  const postData = req.body || {};
+  const errors = [];
+
+  const email = (postData.email || '').trim();
+  const password = postData.password || '';
+
+  if (!email || !password) {
+    errors.push('Please complete all required fields.');
+  }
+
+  postData.email = email;
+
+  if (errors.length > 0) {
+    return res.status(400).render('login', {
+      state,
+      head,
+      showForm: true,
+      errors,
+      postData
+    });
+  }
+
+  res.render('login', {
+    state,
+    head,
+    showForm: false,
+    postData,
+    postDataJson: JSON.stringify(postData, null, 2)
+  });
+});
+
 
 
 // shop route - lists every product

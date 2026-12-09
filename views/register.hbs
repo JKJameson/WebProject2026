@@ -1,0 +1,38 @@
+<main>
+    <h1>Register</h1>
+    <p>Create an account to speed up checkout. This demo only shows submitted data.</p>
+
+    {{#if errors}}
+    <div class="alert alert-danger" role="alert">
+        {{#each errors}}
+        <div>{{this}}</div>
+        {{/each}}
+    </div>
+    {{/if}}
+
+    {{#if postDataJson}}
+    <h2>Submitted POST Data</h2>
+    <pre>{{postDataJson}}</pre>
+    {{else}}
+    <form method="POST" action="/register">
+        <div class="form-floating mb-3">
+            <input type="text" class="form-control" id="name" name="name" placeholder="Full Name" required minlength="2" maxlength="80" pattern="^[A-Za-z][A-Za-z '\-]{1,79}$" title="Enter 2-80 characters. Letters, spaces, apostrophes, and hyphens only." value="{{postData.name}}" autocomplete="name">
+            <label for="name">Full Name</label>
+        </div>
+        <div class="form-floating mb-3">
+            <input type="email" class="form-control" id="email" name="email" placeholder="name@example.com" required value="{{postData.email}}" autocomplete="email">
+            <label for="email">Email address</label>
+        </div>
+        <div class="form-floating mb-3">
+            <input type="password" class="form-control" id="password" name="password" placeholder="Password" required minlength="8" autocomplete="new-password">
+            <label for="password">Password</label>
+        </div>
+        <div class="form-floating mb-3">
+            <input type="password" class="form-control" id="password2" name="password2" placeholder="Confirm Password" required minlength="8" autocomplete="new-password">
+            <label for="password2">Confirm Password</label>
+        </div>
+
+        <button type="submit" class="btn btn-primary mb-4">Register</button>
+    </form>
+    {{/if}}
+</main>
