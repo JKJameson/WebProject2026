@@ -1,7 +1,15 @@
 - install libraries required
-npm install
+``npm install``
+
+
+- to minify CSS and JS
+``npm run build``
+
+
 - run the server
-node app.js
+``node app.js``
+
+
 ## Shop and cart
 
 - Products are in `data/products.json`. Edit this file to use your own products and images (put images in `public/images/products/hires/`).
@@ -10,15 +18,15 @@ node app.js
 - To restyle the cart rows, edit `cartItemHTML()` at the top of `cart.js` or style its class names in your CSS.
 
 ## Checklist
-- [] Home, About Us, Contact and Shop pages, 6+ products, a page for each
-- [] Cart works and survives a reload; Login, Register and Checkout designed
-- [] No real payment card fields anywhere
+- [x] Home, About Us, Contact and Shop pages, 6+ products, a page for each
+- [x] Cart works and survives a reload; Login, Register and Checkout designed
+- [x] No real payment card fields anywhere
 - [] Site checked at 320px, tablet and desktop widths
 - [] CSS custom properties used for colours, fonts and spacing
 - [] No unused HTML or CSS of my own
 - [x] <picture> used for art direction or format fallback
 - [x] srcset and sizes used for product images
-- [] My CSS and JavaScript minified, and the site serves the minified files
+- [x] My CSS and JavaScript minified, and the site serves the minified files
 - [] Accessibility tool (WAVE or axe) run on every main page, issues fixed, screenshots taken
 - [] Whole site tested by keyboard only
 - [] Lighthouse run in mobile and desktop modes on Home, Shop, a product page and Checkout, before and after screenshots taken
