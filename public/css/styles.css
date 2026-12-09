@@ -194,3 +194,21 @@ footer > p {
   }
 }
 
+@media (max-width: 575.98px) {
+  .cart-title {
+    display: none;
+  }
+
+  #cart-items .cart-item + .cart-item {
+    border-top: 1px solid #d7c9b8;
+    margin-top: 1rem;
+    padding-top: 1rem;
+  }
+
+  .cart-summary .checkout-link {
+    display: block;
+    width: fit-content;
+    margin: 0.75rem auto 0;
+  }
+}
+

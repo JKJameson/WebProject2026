@@ -21,7 +21,7 @@
 - [x] Home, About Us, Contact and Shop pages, 6+ products, a page for each
 - [x] Cart works and survives a reload; Login, Register and Checkout designed
 - [x] No real payment card fields anywhere
-- [] Site checked at 320px, tablet and desktop widths
+- [x] Site checked at 320px, tablet and desktop widths
 - [] CSS custom properties used for colours, fonts and spacing
 - [] No unused HTML or CSS of my own
 - [x] <picture> used for art direction or format fallback
