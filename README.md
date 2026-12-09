@@ -22,7 +22,7 @@
 - [x] Cart works and survives a reload; Login, Register and Checkout designed
 - [x] No real payment card fields anywhere
 - [x] Site checked at 320px, tablet and desktop widths
-- [] CSS custom properties used for colours, fonts and spacing
+- [x] CSS custom properties used for colours, fonts and spacing
 - [] No unused HTML or CSS of my own
 - [x] <picture> used for art direction or format fallback
 - [x] srcset and sizes used for product images
