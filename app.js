@@ -74,9 +74,58 @@ app.get('/', (req, res) => {
 app.get('/contact', (req, res) => {
     state={contact : true}
     head={title:"The Brewable Bean - Contact"}
-    res.render('contact', { state, head});
+    res.render('contact', { state, head, showForm: true, postDataJson: null });
     console.log('contact')
   });
+
+app.post('/contact', (req, res) => {
+  const state = { contact: true };
+  const head = { title: 'The Brewable Bean - Contact' };
+  const postData = req.body || {};
+  const errors = [];
+
+  const name = (postData.name || '').trim();
+  const email = (postData.email || '').trim();
+  const message = (postData.message || '').trim();
+
+  if (!name || !email || !message) {
+    errors.push('Please complete all required fields.');
+  }
+
+  // Accept letters, spaces, apostrophes and hyphens (2-80 chars, starts with a letter).
+  const namePattern = /^[A-Za-z][A-Za-z '\-]{1,79}$/;
+  if (!name) {
+    errors.push('Name is required.');
+  } else if (!namePattern.test(name)) {
+    errors.push('Please enter a valid full name.');
+  }
+
+  if (message.length < 10) {
+    errors.push('Please enter a message of at least 10 characters.');
+  }
+
+  postData.name = name;
+  postData.email = email;
+  postData.message = message;
+
+  if (errors.length > 0) {
+    return res.status(400).render('contact', {
+      state,
+      head,
+      showForm: true,
+      errors,
+      postData
+    });
+  }
+
+  res.render('contact', {
+    state,
+    head,
+    showForm: false,
+    postData,
+    postDataJson: JSON.stringify(postData, null, 2)
+  });
+});
 
 
 

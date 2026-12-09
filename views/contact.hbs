@@ -1,19 +1,32 @@
 <main>
     <h1>Contact</h1>
     <p>Fill in the form below to get in touch with us and we will try to respond as soon as possible.</p>
+    {{#if errors}}
+    <div class="alert alert-danger" role="alert">
+        {{#each errors}}
+        <div>{{this}}</div>
+        {{/each}}
+    </div>
+    {{/if}}
+
+    {{#if postDataJson}}
+    <h2>Submitted POST Data</h2>
+    <pre>{{postDataJson}}</pre>
+    {{else}}
     <form action="/contact" method="POST">
         <div class="form-group mb-3">
             <label for="name">Name</label>
-            <input type="text" class="form-control" id="name" name="name" required>
+            <input type="text" class="form-control" id="name" name="name" required minlength="2" maxlength="80" pattern="^[A-Za-z][A-Za-z '\-]{1,79}$" title="Enter 2-80 characters. Letters, spaces, apostrophes, and hyphens only." value="{{postData.name}}" autocomplete="name">
         </div>
         <div class="form-group mb-3">
             <label for="email">Email</label>
-            <input type="email" class="form-control" id="email" name="email" required>
+            <input type="email" class="form-control" id="email" name="email" required value="{{postData.email}}" autocomplete="email">
         </div>
         <div class="form-group mb-3">
             <label for="message">Message</label>
-            <textarea class="form-control" id="message" name="message" rows="5" required></textarea>
+            <textarea class="form-control" id="message" name="message" rows="5" required minlength="10">{{postData.message}}</textarea>
         </div>
         <button type="submit" class="btn btn-primary">Send Message</button>
     </form>
+    {{/if}}
 </main>
