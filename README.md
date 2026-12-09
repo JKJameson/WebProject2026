@@ -23,7 +23,7 @@
 - [x] No real payment card fields anywhere
 - [x] Site checked at 320px, tablet and desktop widths
 - [x] CSS custom properties used for colours, fonts and spacing
-- [] No unused HTML or CSS of my own
+- [x] No unused HTML or CSS of my own
 - [x] <picture> used for art direction or format fallback
 - [x] srcset and sizes used for product images
 - [x] My CSS and JavaScript minified, and the site serves the minified files
