@@ -16,8 +16,8 @@ const CART_KEY = 'cart';
 // HTML for one row in the cart. "product" comes from products.json.
 function cartItemHTML(product, qty) {
   return `
-    <li class="cart-item row">
-      <div class="col-sm-2">
+    <div class="cart-item row">
+      <div class="col-sm-2 text-center">
         <img src="/images/products/80w/${product.image}" alt="" width="80" height="80">
       </div>
       <div class="col-sm-4">
@@ -26,19 +26,18 @@ function cartItemHTML(product, qty) {
           <p class="price">${euro(product.price)} each</p>
         </div>
       </div>
-      <div class="col-sm-2">
-        <label for="qty-${product.id}">Quantity</label>
+      <div class="col-sm-2 text-center">
         <input type="number" id="qty-${product.id}" min="1" max="99" value="${qty}" data-qty="${product.id}">
       </div>
-      <div class="col-sm-2">
+      <div class="col-sm-2 text-center">
         <p class="line-total">${euro(product.price * qty)}</p>
       </div>
-      <div class="col-sm-2">
+      <div class="col-sm-2 text-center">
         <button type="button" data-remove="${product.id}" class="btn btn-danger btn-sm">
           Remove <span class="visually-hidden">${product.name}</span>
         </button>
       </div>
-    </li>`;
+    </div>`;
 }
 
 // HTML for the total at the bottom of the cart
@@ -46,8 +45,8 @@ function cartSummaryHTML(total) {
   return `
     <div class="cart-summary">
       <div class="row">
-        <div class="col-sm-4 offset-sm-8">
-          <p>Total: <strong>${euro(total)}</strong></p>
+        <div class="col-sm-4 offset-8 text-center">
+          <p>Cart Total: <strong>${euro(total)}</strong></p>
           <a href="/checkout" class="checkout-link btn btn-success btn-sm pull-right">Go to checkout</a>
         </div>
       </div>
@@ -153,7 +152,7 @@ async function renderCart() {
     }
   });
 
-  container.innerHTML = `<ul class="cart-list">${rows}</ul>` + cartSummaryHTML(total);
+  container.innerHTML = `${rows}` + cartSummaryHTML(total);
 }
 
 // ---------- listening for clicks and changes ----------

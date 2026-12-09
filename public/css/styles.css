@@ -43,6 +43,11 @@ body {
     margin-bottom: 0;
 }
 
+.cart-title {
+  font-weight: bold;
+  text-decoration: underline;
+}
+
 .product > header {
     height: 300px;
     border-radius: 1.5rem 1.5rem 0 0; /* align with article border radius */
