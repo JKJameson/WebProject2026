@@ -120,6 +120,7 @@ article p {
 .brew-navbar .nav-link.active {
   color: #8D5B4C;
   text-decoration: underline;
+  cursor: pointer;
 }
 
 .brew-navbar .btn-brew-search {
