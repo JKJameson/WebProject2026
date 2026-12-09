@@ -132,10 +132,32 @@ app.post('/contact', (req, res) => {
 // shop route - lists every product
 app.get('/shop', (req, res) => {
   const state = { shop: true };
-  const head = { title: 'The Brewable Bean - Shop' };
-  // pass the whole products array to the "shop" view
-  // the view loops over it with {{#each products}}
-  res.render('shop', { state, head, products });
+  const searchQuery = (req.query.q || '').trim();
+  const queryLower = searchQuery.toLowerCase();
+
+  const filteredProducts = !searchQuery
+    ? products
+    : products.filter((product) => {
+      const haystack = [product.name, product.category, product.description]
+        .join(' ')
+        .toLowerCase();
+      return haystack.includes(queryLower);
+    });
+
+  const head = {
+    title: searchQuery
+      ? `Search: ${searchQuery} - The Brewable Bean`
+      : 'The Brewable Bean - Shop'
+  };
+
+  res.render('shop', {
+    state,
+    head,
+    products: filteredProducts,
+    searchQuery,
+    hasSearch: Boolean(searchQuery),
+    resultsCount: filteredProducts.length
+  });
 });
 
 // product detail route - :id is a route parameter

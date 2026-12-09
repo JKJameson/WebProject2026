@@ -2,9 +2,19 @@
 <main>
   <h1>Shop</h1>
 
+  {{#if hasSearch}}
+  <p>
+    Search results for "{{searchQuery}}" ({{resultsCount}})
+  </p>
+  {{/if}}
+
+  {{#if products.length}}
   <section class="row g-4">
   {{#each products}}
     {{> product-card}}
   {{/each}}
   </section>
+  {{else}}
+  <p>No products matched your search. Try another keyword.</p>
+  {{/if}}
 </main>
