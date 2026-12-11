@@ -25,6 +25,9 @@ function cartItemHTML(product, qty) {
         <p class="price">${euro(product.price)} each</p>
       </div>
       <div class="col-sm-2 text-center">
+        <label class="visually-hidden" for="qty-${product.id}">
+          Quantity for ${product.name}
+        </label>
         <input type="number" id="qty-${product.id}" min="1" max="99" value="${qty}" data-qty="${product.id}">
       </div>
       <div class="col-sm-2 text-center">
