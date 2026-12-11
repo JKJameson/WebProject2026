@@ -33,6 +33,23 @@ app.engine(
 // load the product catalogue from a JSON file
 // each product has: id, name, description, price, image, alt
 const products = require('./data/products.json');
+const SITE_NAME = 'The Brewable Bean';
+const DEFAULT_DESCRIPTION = 'Ethically sourced coffee beans and freshly ground coffee, roasted for rich aroma and smooth flavour.';
+
+function buildHead(req, title, description, options = {}) {
+  const url = `${req.protocol}://${req.get('host')}${options.path || req.path}`;
+  const imagePath = options.image || '/images/brand/logo.svg';
+
+  return {
+    title,
+    description,
+    canonical: url,
+    url,
+    image: `${req.protocol}://${req.get('host')}${imagePath}`,
+    type: options.type || 'website',
+    robots: options.robots
+  };
+}
 // set the view engine to handlesbards
 app.set('view engine', 'hbs');
 // where to find all of the view
@@ -58,7 +75,10 @@ app.get('/', (req, res) => {
   // set active for navigation
   state={home:true}
   // set specifics for <head>
-  head={title: "The Brewable Bean - Home"}
+  head=buildHead(req, `${SITE_NAME} - Home`, DEFAULT_DESCRIPTION, {
+    path: '/',
+    image: '/images/hero/hero-1200.jpg'
+  });
 
   // featured products
   const featuredProducts = products.slice(0, 3);
@@ -73,20 +93,20 @@ app.get('/', (req, res) => {
 // contact route
 app.get('/contact', (req, res) => {
     state={contact : true}
-    head={title:"The Brewable Bean - Contact"}
+    head=buildHead(req, `${SITE_NAME} - Contact`, 'Contact The Brewable Bean for questions about our coffee, orders, and delivery.');
     res.render('contact', { state, head, showForm: true, postDataJson: null });
     console.log('contact')
   });
 
 app.get('/about', (req, res) => {
   const state = { about: true };
-  const head = { title: 'The Brewable Bean - About' };
+  const head = buildHead(req, `${SITE_NAME} - About`, 'Learn about The Brewable Bean and our approach to ethically sourced, expertly roasted coffee.');
   res.render('about', { state, head });
 });
 
 app.post('/contact', (req, res) => {
   const state = { contact: true };
-  const head = { title: 'The Brewable Bean - Contact' };
+  const head = buildHead(req, `${SITE_NAME} - Contact`, 'Contact The Brewable Bean for questions about our coffee, orders, and delivery.');
   const postData = req.body || {};
   const errors = [];
 
@@ -136,13 +156,13 @@ app.post('/contact', (req, res) => {
 // register routes - show form and submitted data only (no account creation)
 app.get('/register', (req, res) => {
   const state = { register: true };
-  const head = { title: 'The Brewable Bean - Register' };
+  const head = buildHead(req, `${SITE_NAME} - Register`, 'Create an account at The Brewable Bean.', { robots: 'noindex, follow' });
   res.render('register', { state, head, showForm: true, postDataJson: null });
 });
 
 app.post('/register', (req, res) => {
   const state = { register: true };
-  const head = { title: 'The Brewable Bean - Register' };
+  const head = buildHead(req, `${SITE_NAME} - Register`, 'Create an account at The Brewable Bean.', { robots: 'noindex, follow' });
   const postData = req.body || {};
   const errors = [];
 
@@ -191,13 +211,13 @@ app.post('/register', (req, res) => {
 // login routes - show form and submitted data only (no auth implementation)
 app.get('/login', (req, res) => {
   const state = { login: true };
-  const head = { title: 'The Brewable Bean - Login' };
+  const head = buildHead(req, `${SITE_NAME} - Login`, 'Login to your The Brewable Bean account.', { robots: 'noindex, follow' });
   res.render('login', { state, head, showForm: true, postDataJson: null });
 });
 
 app.post('/login', (req, res) => {
   const state = { login: true };
-  const head = { title: 'The Brewable Bean - Login' };
+  const head = buildHead(req, `${SITE_NAME} - Login`, 'Login to your The Brewable Bean account.', { robots: 'noindex, follow' });
   const postData = req.body || {};
   const errors = [];
 
@@ -246,11 +266,17 @@ app.get('/shop', (req, res) => {
       return haystack.includes(queryLower);
     });
 
-  const head = {
-    title: searchQuery
-      ? `Search: ${searchQuery} - The Brewable Bean`
-      : 'The Brewable Bean - Shop'
-  };
+  const head = buildHead(
+    req,
+    searchQuery ? `Search: ${searchQuery} - ${SITE_NAME}` : `${SITE_NAME} - Shop`,
+    searchQuery
+      ? `Browse The Brewable Bean coffee results for "${searchQuery}".`
+      : 'Shop ethically sourced whole bean and ground coffee at The Brewable Bean.',
+    {
+      path: '/shop',
+      robots: searchQuery ? 'noindex, follow' : 'index, follow'
+    }
+  );
 
   res.render('shop', {
     state,
@@ -270,13 +296,20 @@ app.get('/product/:id', (req, res) => {
 
   // no match - send a 404 page instead
   if (!product) {
-    const head = { title: 'Product not found' };
+    const head = buildHead(req, 'Product not found - The Brewable Bean', 'The requested coffee product could not be found.', {
+      path: req.path,
+      robots: 'noindex, follow'
+    });
     return res.status(404).render('404', { head });
   }
 
  // const state = { shop: true };
  const state = {}
-  const head = { title: product.name + ' - The Brewable Bean' };
+  const head = buildHead(req, `${product.name} - ${SITE_NAME}`, product.description, {
+    path: `/product/${product.id}`,
+    image: `/images/products/800w/${product.image}`,
+    type: 'product'
+  });
   res.render('product', { state, head, product });
 });
 
@@ -284,21 +317,21 @@ app.get('/product/:id', (req, res) => {
 // public/js/cart.js fills it in from localStorage in the browser
 app.get('/cart', (req, res) => {
   const state = { cart: true };
-  const head = { title: 'Your cart - The Brewable Bean' };
+  const head = buildHead(req, `Your cart - ${SITE_NAME}`, 'Review the coffee products in your Brewable Bean shopping cart.', { robots: 'noindex, follow' });
   res.render('cart', { state, head });
 });
 
 // checkout route - a starting point for your checkout form
 app.get('/checkout', (req, res) => {
   const state = { cart: true };
-  const head = { title: 'Checkout - The Brewable Bean' };
+  const head = buildHead(req, `Checkout - ${SITE_NAME}`, 'Complete your The Brewable Bean order.', { robots: 'noindex, follow' });
   res.render('checkout', { state, head, showForm: true, postDataJson: null });
 });
 
 // checkout POST route - show the submitted form data
 app.post('/checkout', (req, res) => {
   const state = { cart: true };
-  const head = { title: 'Checkout - The Brewable Bean' };
+  const head = buildHead(req, `Checkout - ${SITE_NAME}`, 'Complete your The Brewable Bean order.', { robots: 'noindex, follow' });
   const postData = req.body || {};
   const errors = [];
   const name = (postData.name || '').trim();
