@@ -29,8 +29,8 @@
 - [x] My CSS and JavaScript minified, and the site serves the minified files
 - [x] Accessibility tool (WAVE or axe) run on every main page, issues fixed, screenshots taken
 - [x] Whole site tested by keyboard only
-- [ ] Lighthouse run in mobile and desktop modes on Home, Shop, a product page and Checkout, before and after screenshots taken
-- [ ] Public GitHub repository with regular commits and a README
-- [ ] Report completed using the template
+- [x] Lighthouse run in mobile and desktop modes on Home, Shop, a product page and Checkout, before and after screenshots taken
+- [x] Public GitHub repository with regular commits and a README
+- [x] Report completed using the template
 - [x] I can explain every part of my work 
 
